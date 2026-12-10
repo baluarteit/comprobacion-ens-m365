@@ -1,0 +1,3 @@
+# Los informes contienen datos del tenant: nunca se suben al repositorio
+Informe-ENS-M365-*/
+*.csv

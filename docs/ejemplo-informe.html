@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Comprobación ENS Básica - Microsoft 365 - Contoso Ficticia S.L.</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 32px; color: #1f2933; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .meta { color: #52606d; font-size: 13px; margin-bottom: 20px; }
+  .resumen { display: flex; gap: 12px; margin: 16px 0 24px; flex-wrap: wrap; }
+  .caja { border-radius: 8px; padding: 10px 16px; color: #fff; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th { background: #1F4E5F; color: #fff; text-align: left; padding: 8px; }
+  td { border-bottom: 1px solid #e4e7eb; padding: 8px; vertical-align: top; }
+  .estado { color: #fff; border-radius: 4px; padding: 2px 8px; white-space: nowrap; font-weight: 600; }
+  .aviso { margin-top: 24px; font-size: 12px; color: #52606d; border-left: 3px solid #E0A387; padding-left: 10px; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Comprobación de Microsoft 365 frente al ENS (categoría Básica)</h1>
+<div class="meta">Organización: Contoso Ficticia S.L. &middot; Tenant: contoso.es (0000-tenant) &middot; Fecha: 10/12/2026 10:20 &middot; Versión del script: 0.3.2</div>
+<div class="resumen">
+  <div class="caja" style="background:#2E7D32">Cumple: 3</div>
+  <div class="caja" style="background:#E0A100">Parcial: 4</div>
+  <div class="caja" style="background:#C62828">No cumple: 3</div>
+  <div class="caja" style="background:#6B7280">Sin evaluar: 0</div>
+</div>
+<table>
+<thead><tr><th>#</th><th>Medida ENS</th><th>Comprobación</th><th>Estado</th><th>Evidencia</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr>
+  <td>01</td>
+  <td><code>op.acc.6</code></td>
+  <td>MFA obligatorio para todos los usuarios</td>
+  <td><span class="estado" style="background:#2E7D32">Cumple</span></td>
+  <td>Directivas que exigen MFA a todos los usuarios: MFA todos: excluye 1 usuario, 0 grupos y 0 roles.</td>
+  <td>Comprueba que los usuarios y grupos excluidos sean solo las cuentas de emergencia y que la exclusi&#243;n est&#233; documentada.</td>
+</tr>
+<tr>
+  <td>02</td>
+  <td><code>op.acc.6</code></td>
+  <td>Autenticaci&#243;n heredada bloqueada</td>
+  <td><span class="estado" style="background:#C62828">No cumple</span></td>
+  <td>No hay ninguna directiva de acceso condicional que bloquee Exchange ActiveSync y &quot;Otros clientes&quot;. Microsoft ya desactiv&#243; la autenticaci&#243;n b&#225;sica en Exchange Online, salvo SMTP AUTH. SMTP AUTH sigue activado a nivel de organizaci&#243;n.</td>
+  <td>Desactiva SMTP AUTH (Set-TransportConfig -SmtpClientAuthenticationDisabled $true) y act&#237;valo solo en los buzones que lo necesiten (impresoras, aplicaciones). Despu&#233;s, crea la directiva de bloqueo.</td>
+</tr>
+<tr>
+  <td>03</td>
+  <td><code>op.acc.6</code></td>
+  <td>Cuentas habilitadas con MFA registrado</td>
+  <td><span class="estado" style="background:#C62828">No cumple</span></td>
+  <td>2 de 4 cuentas habilitadas tienen MFA registrado. Sin MFA: 2, de las que 1 son personas o servicios con licencia, 0 son buzones compartidos o salas con el inicio de sesi&#243;n habilitado y el resto cuentas sin licencia. Con licencia y sin MFA: luis@contoso.es. 1 cuentas solo tienen SMS, llamada o correo como segundo factor.</td>
+  <td>Pide a las personas con licencia y sin MFA que lo registren en https://aka.ms/mysecurityinfo. Bloquea el inicio de sesi&#243;n de los buzones compartidos (Microsoft lo recomienda) y de las cuentas sin licencia que no se usen. Las salas de Teams Rooms necesitan iniciar sesi&#243;n: prot&#233;gelas con acceso condicional por dispositivo o ubicaci&#243;n.</td>
+</tr>
+<tr>
+  <td>04</td>
+  <td><code>op.acc.4</code></td>
+  <td>N&#250;mero de administradores globales (entre 2 y 4)</td>
+  <td><span class="estado" style="background:#2E7D32">Cumple</span></td>
+  <td>3 administradores globales: admin1@contoso.es, admin2@contoso.es, admin3@contoso.es</td>
+  <td></td>
+</tr>
+<tr>
+  <td>05</td>
+  <td><code>op.acc.1</code></td>
+  <td>Cuentas habilitadas sin uso en 90 d&#237;as</td>
+  <td><span class="estado" style="background:#C62828">No cumple</span></td>
+  <td>2 de 4 cuentas habilitadas no han iniciado sesi&#243;n en 90 d&#237;as: 1 con licencia, 0 buzones compartidos o salas con el inicio de sesi&#243;n habilitado y el resto cuentas sin licencia. luis@contoso.es.</td>
+  <td>Deshabilita las cuentas que ya no se usan (empieza por las que tienen licencia: adem&#225;s ahorras costes) o documenta por qu&#233; se mantienen: buzones compartidos, cuentas de servicio o de emergencia.</td>
+</tr>
+<tr>
+  <td>06</td>
+  <td><code>op.acc.1</code></td>
+  <td>Usuarios invitados (externos)</td>
+  <td><span class="estado" style="background:#E0A100">Parcial</span></td>
+  <td>2 invitados; 1 no han iniciado sesi&#243;n en 90 d&#237;as. x@gmail.com.</td>
+  <td>Elimina los invitados que no usan su acceso y programa una revisi&#243;n peri&#243;dica (las revisiones de acceso de Entra ID lo automatizan). El ENS pide que cada acceso est&#233; identificado y justificado.</td>
+</tr>
+<tr>
+  <td>07</td>
+  <td><code>op.exp.8</code></td>
+  <td>Registro de auditor&#237;a unificado activado</td>
+  <td><span class="estado" style="background:#2E7D32">Cumple</span></td>
+  <td>El registro de auditor&#237;a unificado est&#225; activado (UnifiedAuditLogIngestionEnabled = True).</td>
+  <td>Comprueba en Microsoft Purview cu&#225;ntos d&#237;as conserva tu licencia los registros y si cubren el periodo que exige tu pol&#237;tica.</td>
+</tr>
+<tr>
+  <td>08</td>
+  <td><code>mp.s.1</code></td>
+  <td>Reenv&#237;o autom&#225;tico de correo a dominios externos</td>
+  <td><span class="estado" style="background:#E0A100">Parcial</span></td>
+  <td>La directiva predeterminada no permite el reenv&#237;o autom&#225;tico externo. Directivas personalizadas que lo permiten: Reenvio-Direccion (2 usuarios). Buzones que reenv&#237;an fuera: 1. ana@contoso.es -&gt; ana@gmail.com.</td>
+  <td>El reenv&#237;o est&#225; limitado a excepciones. Documenta qui&#233;n las tiene y por qu&#233;, y revisa los buzones que reenv&#237;an fuera: es una t&#233;cnica habitual tras robar una cuenta.</td>
+</tr>
+<tr>
+  <td>09</td>
+  <td><code>mp.s.1</code></td>
+  <td>SPF, DKIM y DMARC en los dominios de correo</td>
+  <td><span class="estado" style="background:#E0A100">Parcial</span></td>
+  <td>contoso.es: SPF no comprobado, DKIM ok, DMARC no comprobado | contoso-olivas.com: SPF no comprobado, DKIM desactivado, DMARC no comprobado (No se pudo consultar DNS en este equipo; comprueba SPF y DMARC a mano.)</td>
+  <td>Activa DKIM para contoso-olivas.com en Defender &gt; Directivas &gt; Autenticaci&#243;n de correo.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>op.exp.2</code></td>
+  <td>Puntuaci&#243;n de seguridad de Microsoft (Secure Score)</td>
+  <td><span class="estado" style="background:#E0A100">Parcial</span></td>
+  <td>Secure Score: 712,9 de 1.263 puntos (56,4 %), fecha 10/12/2026.</td>
+  <td>Revisa las acciones recomendadas de mayor impacto en Microsoft Defender &gt; Puntuaci&#243;n de seguridad.</td>
+</tr>
+</tbody>
+</table>
+<div class="aviso">
+Este informe revisa 10 configuraciones técnicas de Microsoft 365 relacionadas con medidas del anexo II del
+Real Decreto 311/2022 (Esquema Nacional de Seguridad). No es una auditoría ni una certificación, y no cubre las
+medidas organizativas (política de seguridad, análisis de riesgos, roles, formación) ni otros sistemas de la
+empresa. Puede usarse como evidencia parcial dentro de la autoevaluación de categoría Básica (anexo III, 2.1).
+El script solo lee la configuración y no ha modificado nada en el tenant. Las listas completas de cuentas y
+elementos afectados están en los archivos detalle-XX.csv de esta misma carpeta.
+</div>
+<div class="aviso" style="border-left-color:#1F4E5F">Generado con la comprobación gratuita de <strong>Baluarte IT</strong> &middot; <a href="https://github.com/baluarteit/comprobacion-ens-m365">https://github.com/baluarteit/comprobacion-ens-m365</a></div>
+</body>
+</html>
