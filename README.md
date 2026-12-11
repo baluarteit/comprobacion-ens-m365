@@ -9,7 +9,7 @@
 
 Puedes ver un [informe de ejemplo con datos ficticios](docs/ejemplo-informe.html): descárgalo y ábrelo con el navegador.
 
-> ¿Tu empresa licita con la Administración y le piden el ENS de categoría Básica? Este script cubre solo una parte técnica. El **Kit de autoevaluación ENS Básica** de Baluarte IT añade la guía paso a paso, las plantillas (política de seguridad, Declaración de Aplicabilidad y declaración de conformidad) y la hoja de autoevaluación con todas las medidas. *Enlace a la página del kit: próximamente.*
+> ¿Tu empresa licita con la Administración y le piden el ENS de categoría Básica? Este script cubre solo una parte técnica. El **[Kit ENS Básica para Microsoft 365](https://baluarteit.github.io/)** de Baluarte IT añade el script Pro (35 comprobaciones, rellena la autoevaluación y genera un informe ejecutivo), la hoja de autoevaluación con las 73 medidas, 8 plantillas de documentos y la guía paso a paso.
 
 ## Antes de empezar: abre PowerShell 7
 
